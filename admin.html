@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top-bar">
+  <h1>Admin Panel</h1>
+  <nav>
+    <a href="index.html">Store</a>
+  </nav>
+</header>
+
+<section class="section">
+  <div class="card" style="max-width:400px;margin:auto;">
+    <h3>Add Product</h3>
+
+    <input id="pname" placeholder="Product name">
+    <input id="pprice" type="number" placeholder="Price">
+    <input id="pstock" type="number" placeholder="Stock">
+    <input id="pcategory" placeholder="Category (Kitchen, Living Room)">
+    <input id="pimage" placeholder="Image URL">
+    <textarea id="pdesc" placeholder="Description"></textarea>
+
+
+    <button onclick="addProduct()">Add Product</button>
+  </div>
+</section>
+
+<script type="module" src="./firebase.js"></script>
+<script type="module" src="admin.js"></script>
+</body>
+</html>

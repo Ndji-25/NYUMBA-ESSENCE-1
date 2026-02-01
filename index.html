@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nyumba Essence</title>
+
+  <!-- MAIN CSS -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- FONT AWESOME -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+  />
+</head>
+
+<body>
+
+<!-- =========================
+     SIGNUP POPUP
+========================= -->
+<div id="signup-overlay" class="overlay hidden">
+  <div class="popup-card">
+    <button class="close-btn" id="closeSignup">&times;</button>
+    <h2>Join Nyumba Essence ✨</h2>
+    <p class="popup-text">
+      Get exclusive deals, new arrivals & home organization tips.
+    </p>
+    <input type="text" placeholder="Your name" />
+    <input type="email" placeholder="Email address" />
+    <button>Sign Up Now</button>
+    <p class="skip" id="skipSignup">Maybe later</p>
+  </div>
+</div>
+
+<!-- =========================
+     TOP BAR
+========================= -->
+<header class="top-bar">
+  <!-- LEFT -->
+  <button id="menu-toggle" class="icon-btn" aria-label="Open menu">☰</button>
+
+  <!-- CENTER -->
+  <h1 class="brand">NYUMBA ESSENCE</h1>
+
+  <!-- RIGHT -->
+  <div class="top-actions">
+    <i class="fa fa-search" id="searchToggle"></i>
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="Search products..."
+      autocomplete="off"
+    />
+    <i class="fa fa-sign-in"></i>
+<div class="cart-icon-wrapper">
+  <i class="fa fa-shopping-cart" id="cartBtn"></i>
+  <span id="cartCount" class="cart-count">0</span>
+</div>
+
+<!-- CART SIDEBAR -->
+  </div>
+</header>
+
+<!-- CART SIDEBAR -->
+
+<div id="cartOverlay"></div>
+
+<aside id="cartSidebar">
+  <div class="cart-header">
+    <h2>Your Cart</h2>
+    <button id="closeCart">&times;</button>
+  </div>
+
+  <div id="cartItems">
+    <p class="empty-cart">Your cart is empty</p>
+  </div>
+
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Total:</span>
+      <strong>K0</strong>
+    </div>
+    <button id="checkoutBtn">Checkout</button>
+
+  </div>
+</aside>
+
+
+<!-- =========================
+     SIDEBAR OVERLAY
+========================= -->
+<div id="sidebarOverlay"></div>
+
+<!-- =========================
+     SIDEBAR
+========================= -->
+<aside id="sidebar" class="sidebar">
+  <button id="closeSidebar" class="close-btn">&times;</button>
+
+  <nav class="sidebar-nav">
+    <a href="#shop" onclick="closeSidebar()">Shop All</a>
+    <a href="#" onclick="filterCategory('Kitchen')">Kitchen</a>
+    <a href="#" onclick="filterCategory('Living Room')">Living Room</a>
+    <a href="#" onclick="filterCategory('Bed & Bath')">Bed & Bath</a>
+
+  </nav>
+
+  <div class="sidebar-footer">
+    <a href="login.html">Login</a>
+    <a href="signup.html">Sign Up Now</a>
+  </div>
+</aside>
+
+<!-- =========================
+     MAIN CONTENT
+========================= -->
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <h1>Transform Your Space</h1>
+  <p>Smart storage solutions for modern Zambian homes</p>
+  <button class="primary-btn" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">
+  Shop Now
+</button>
+
+</section>
+
+<!-- CURATED -->
+<section class="section curated" id="shop">
+  <h2 class="section-title">Curated For You</h2>
+  <p class="section-subtitle">
+    Discover our hand-picked selection of essentials designed to bring harmony to your home.
+  </p>
+
+<!-- PRODUCT -->
+ <div class="grid" id="products" style="scroll-margin-top:100px;"></div>
+
+  <div class="view-all">
+    <button>View All Products</button>
+  </div>
+</section>
+
+</main>
+
+<!-- =========================
+     FOOTER
+========================= -->
+<footer class="site-footer">
+  <div class="footer-container">
+
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h2>NYUMBA ESSENCE</h2>
+        <p class="tagline">"Essence ya Nyumba"</p>
+        <h3>ABOUT US</h3>
+        <p class="desc">
+          Elevating Zambian homes with functional design and timeless aesthetics.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <a href="#">Shop Collection</a>
+        <a href="#">About Us</a>
+        <a href="#">Shipping Info</a>
+        <a href="#">Contact</a>
+      </div>
+
+      <div class="footer-newsletter">
+        <h3>Stay Connected</h3>
+        <p>Join our community for organization tips and exclusive offers.</p>
+        <div class="newsletter-form">
+          <input type="email" placeholder="Email Address" />
+          <button>Join</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Nyumba Essence. All rights reserved.</p>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+<!-- =========================
+     SCRIPTS
+========================= -->
+<script type="module" src="./firebase.js"></script>
+<script type="module" src="./product.js"></script>
+<script type="module" src="./navbar.js"></script>
+
+<script>
+/* SIDEBAR */
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("sidebarOverlay");
+
+document.getElementById("menu-toggle").onclick = () => {
+  sidebar.classList.add("active");
+  overlay.classList.add("active");
+};
+
+document.getElementById("closeSidebar").onclick = closeSidebar;
+overlay.onclick = closeSidebar;
+
+function closeSidebar() {
+  sidebar.classList.remove("active");
+  overlay.classList.remove("active");
+}
+
+/* SEARCH TOGGLE */
+document.getElementById("searchToggle").onclick = () => {
+  document.getElementById("searchInput").classList.toggle("active");
+};
+
+/* SIGNUP POPUP */
+document.getElementById("closeSignup").onclick = () =>
+  document.getElementById("signup-overlay").classList.add("hidden");
+
+document.getElementById("skipSignup").onclick = () =>
+  document.getElementById("signup-overlay").classList.add("hidden");
+</script>
+<script>
+  const cartBtn = document.getElementById("cartBtn");
+  const cartSidebar = document.getElementById("cartSidebar");
+  const closeCart = document.getElementById("closeCart");
+  const cartOverlay = document.getElementById("cartOverlay");
+
+ cartBtn?.addEventListener("click", () => {
+  cartSidebar.classList.add("active");
+  cartOverlay.classList.add("active");
+  renderCart(); // 🔥 force refresh cart UI
+ });
+
+
+  closeCart?.addEventListener("click", closeCartSidebar);
+  cartOverlay?.addEventListener("click", closeCartSidebar);
+
+  function closeCartSidebar() {
+    cartSidebar.classList.remove("active");
+    cartOverlay.classList.remove("active");
+  }
+  
+</script>
+<script>
+  const cartItems = document.getElementById("cartItems");
+  const totalDisplay = document.querySelector(".cart-total strong");
+
+  function renderCart() {
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cartItems.innerHTML = "";
+
+    let total = 0;
+
+    if (cart.length === 0) {
+      cartItems.innerHTML = `<p class="empty-cart">Your cart is empty</p>`;
+      totalDisplay.textContent = "K0";
+      return;
+    }
+
+ cart.forEach((item, index) => {
+  const div = document.createElement("div");
+  div.innerHTML = `
+    <p><strong>${item.name}</strong></p>
+    <p>K${item.price} × ${item.qty || 1}
+      <button onclick="changeQty(${index}, -1)">-</button>
+      <button onclick="changeQty(${index}, 1)">+</button></p>
+
+    <button onclick="removeFromCart(${index})">Remove</button>
+    <hr>
+  `;
+  cartItems.appendChild(div);
+  total += Number(item.price) * (item.qty || 1);
+ });
+
+  totalDisplay.textContent = `K${total}`;
+  updateCartCount();
+
+ }
+
+  window.renderCart = renderCart;
+
+  renderCart(); // load cart on refresh
+
+  const cartCount = document.getElementById("cartCount");
+
+function updateCartCount() {
+  
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  let count = 0;
+
+  cart.forEach(item => {
+    count += item.qty || 1;
+  });
+
+  if (count > 0) {
+    cartCount.style.display = "inline-block";
+    cartCount.textContent = count;
+  } else {
+    cartCount.style.display = "none";
+  }
+}
+
+window.updateCartCount = updateCartCount;
+updateCartCount();
+
+
+
+  function removeFromCart(index) {
+    
+   let cart = JSON.parse(localStorage.getItem("cart")) || [];
+   cart.splice(index, 1);
+   localStorage.setItem("cart", JSON.stringify(cart));
+   renderCart();
+
+  }
+
+ window.removeFromCart = removeFromCart;
+
+ function changeQty(index, change) {
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  cart[index].qty = (cart[index].qty || 1) + change;
+
+  if (cart[index].qty <= 0) {
+    cart.splice(index, 1);
+  }
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+  renderCart();
+}
+
+window.changeQty = changeQty;
+
+
+</script>
+
+<script>
+function filterCategory(cat) {
+  closeSidebar();
+
+  const container = document.getElementById("products");
+  const cards = document.querySelectorAll(".product-card");
+
+  cards.forEach(card => {
+    const category = card.querySelector(".category")?.innerText;
+
+    if (!cat || category === cat) {
+      card.style.display = "block";
+    } else {
+      card.style.display = "none";
+    }
+  });
+}
+
+</script>
+
+
+<script>
+async function checkout() {
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  if (cart.length === 0) {
+    alert("Your cart is empty");
+    return;
+  }
+
+  const total = cart.reduce(
+    (sum, item) => sum + Number(item.price) * (item.qty || 1),
+    0
+  );
+
+  try {
+    const { collection, addDoc, serverTimestamp } = await import(
+      "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js"
+    );
+
+    const { db } = await import("./firebase.js");
+
+    await addDoc(collection(db, "orders"), {
+      items: cart,
+      total: total,
+      status: "pending",
+      createdAt: serverTimestamp()
+    });
+
+    localStorage.removeItem("cart");
+
+    if (window.renderCart) window.renderCart();
+    if (window.updateCartCount) window.updateCartCount();
+
+    alert("Order placed successfully!");
+  } catch (err) {
+    console.error("Checkout error:", err);
+    alert("Checkout failed");
+  }
+}
+
+// attach click AFTER everything exists
+document.getElementById("checkoutBtn").onclick = checkout;
+</script>
+
+
+
+</body>
+</html>
